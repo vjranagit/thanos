@@ -4,6 +4,7 @@ go 1.21
 
 require (
 	github.com/hashicorp/hcl/v2 v2.19.1
+	github.com/mattn/go-sqlite3 v1.14.33
 	github.com/prometheus/client_golang v1.18.0
 	github.com/spf13/cobra v1.8.0
 )
