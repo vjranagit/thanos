@@ -26,8 +26,17 @@ receive controller capabilities in a single binary.`,
 	cmd.PersistentFlags().StringVarP(&cfgFile, "config", "c", "", "config file (default: thanos.hcl)")
 	cmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose output")
 
+	// Core commands
 	cmd.AddCommand(newOperatorCmd())
 	cmd.AddCommand(newReceiveCmd())
+	
+	// New feature commands
+	cmd.AddCommand(newValidateCmd())
+	cmd.AddCommand(newMetricsCmd())
+	cmd.AddCommand(newHistoryCmd())
+	cmd.AddCommand(newRollbackCmd())
+	
+	// Utility commands
 	cmd.AddCommand(newVersionCmd(version, commit, date))
 
 	return cmd
