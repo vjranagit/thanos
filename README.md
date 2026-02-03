@@ -70,6 +70,102 @@ Manage receive hashrings:
 
 ## Installation
 
+## 🚀 Production-Ready Features
+
+This fork includes three killer features that make it production-ready, going beyond the original implementations:
+
+### 1. Advanced Configuration Validator
+
+Comprehensive pre-flight checks before deployment:
+
+```bash
+# Validate configuration with detailed report
+thanos-ctl validate -c thanos.hcl
+```
+
+**Features:**
+- ✅ Security best practices validation
+- 💰 Resource and cost estimation  
+- 📊 Production readiness scoring (0-100)
+- ⚡ High availability configuration checks
+- 🎯 Actionable recommendations
+
+**Example Output:**
+```
+╔══════════════════════════════════════════════════════╗
+║        CONFIGURATION VALIDATION REPORT                ║
+╚══════════════════════════════════════════════════════╝
+
+Production Readiness Score: 🟢 85/100 (GOOD)
+Issues Found: 0 errors, 3 warnings
+
+─────────────────────────────────────────────────────
+RESOURCE ESTIMATION
+─────────────────────────────────────────────────────
+CPU Cores:      3.50 cores
+Memory:         8.00 GB
+Storage:        200.00 GB
+Est. Cost:      $92.50/month (AWS estimate)
+```
+
+### 2. Observability Dashboard
+
+Real-time metrics and monitoring:
+
+```bash
+# Start metrics server with dashboard
+thanos-ctl metrics --addr :9090
+```
+
+**Access points:**
+- 📊 **Dashboard:** http://localhost:9090/dashboard
+- 📈 **Metrics:** http://localhost:9090/metrics
+- 🔌 **API:** http://localhost:9090/api/status
+
+**Features:**
+- Prometheus-compatible metrics endpoint
+- Beautiful web dashboard with auto-refresh
+- Component health and replica tracking
+- Deployment success/failure metrics
+- Real-time configuration validation stats
+
+### 3. State Management & Rollback
+
+SQLite-based deployment history and safe rollback:
+
+```bash
+# View deployment history
+thanos-ctl history --limit 10 --stats
+
+# Rollback to previous deployment
+thanos-ctl rollback 5 --dry-run   # Preview
+thanos-ctl rollback 5              # Execute
+```
+
+**Features:**
+- 💾 SQLite-based deployment history
+- ⏮️ One-command rollback to any previous deployment
+- 🔍 Drift detection (desired vs actual state)
+- 📈 Deployment statistics and success rates
+- 🔒 Safe rollback with dry-run mode
+- 📤 Export state as JSON for backup/audit
+
+**Example:**
+```
+╔══════════════════════════════════════════════════╗
+║            DEPLOYMENT HISTORY                     ║
+╚══════════════════════════════════════════════════╝
+
+ID    TIMESTAMP            STATUS     CHANGES  MESSAGE
+────────────────────────────────────────────────────
+5     2024-02-03 10:15:23  ✓ success  +3 ~0 -0 Production deploy   ← CURRENT
+4     2024-02-02 14:22:11  ✗ failed   +2 ~1 -0 Failed validation
+3     2024-02-02 09:30:45  ✓ success  +5 ~2 -1 Add query frontend
+2     2024-02-01 16:45:12  ↺ rollback +0 ~0 -0 Rolled back to #1
+1     2024-02-01 11:20:33  ✓ success  +8 ~0 -0 Initial deployment
+```
+
+
 ```bash
 go install github.com/vjranagit/thanos@latest
 ```
